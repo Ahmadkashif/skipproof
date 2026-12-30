@@ -1,0 +1,25 @@
+[project]
+name = "skipproof"
+version = "0.1.0"
+description = "Pick which tests to run for a change, and measure how many new failures the choice would have missed"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Ahmad Kashif" }]
+dependencies = []
+
+[project.scripts]
+skipproof = "skipproof.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "numpy>=2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skipproof"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
